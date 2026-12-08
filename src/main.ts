@@ -85,11 +85,11 @@ console.log(`
 
    ////////////////////////////////////////////
 
-    Estimated time: ${estimatedMinutes}
-    Spent time: ${spentMinutes}
-    Remaining time: ${remainingMinutes}
+    Estimated time: ${estimatedMinutes} minutes
+    Spent time: ${spentMinutes} minutes
+    Remaining time: ${remainingMinutes} minutes
     Time used: ${usedTimePercentage}%
-    Exceeded time: ${exceedMinutes}
+    Exceeded time: ${exceedMinutes} minutes
 
     `);
 
