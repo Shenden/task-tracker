@@ -3,17 +3,16 @@ const appVersion = "1.0.0";
 
 console.log(`
     ///////////////${appName} V.${appVersion} //////////////
-    `)
+    `);
 
 // Create array with tasks
 const tasks: string[] = [
-"Learn TypeScript",
-"Practice CSS",
-"Learn Git",
-"Update Portfolio",
-"Read Documentation",
+  "Learn TypeScript",
+  "Practice CSS",
+  "Learn Git",
+  "Update Portfolio",
+  "Read Documentation",
 ];
-
 
 // Add new task
 
@@ -26,7 +25,7 @@ if (!tasks.includes(newTask)) {
   tasks.push(newTask);
   console.log(`
     new Task added: ${newTask}
-    `)
+    `);
 } else {
   console.log(`
     Alert: Task already exists!
@@ -40,12 +39,14 @@ const taskToRemoveIndex = tasks.indexOf(taskToRemove); //find the index of the t
 
 console.log(" -----------REMOVED TASK--------");
 
-if (taskToRemoveIndex !== -1) { //if it exists...
+if (taskToRemoveIndex !== -1) {
+  //if it exists...
   tasks.splice(taskToRemoveIndex, 1); // remove the item on the current index
   console.log(`
     Task removed: ${taskToRemove}
     `);
-} else if (taskToRemoveIndex == -1) { // if it does not exists...
+} else if (taskToRemoveIndex == -1) {
+  // if it does not exists...
   console.log(`
     Task not found! 
     `);
@@ -56,7 +57,8 @@ if (taskToRemoveIndex !== -1) { //if it exists...
 const searchTask = "Water the plants";
 console.log(" -------------------SEARCH-------");
 
-if (tasks.includes(searchTask)) { // look in tasks array for searchTask...
+if (tasks.includes(searchTask)) {
+  // look in tasks array for searchTask...
   console.log(`
         Search: ${searchTask}
         Result: Task found!
@@ -78,29 +80,25 @@ for (let i = 0; i < tasks.length; i++) {
         `);
 }
 
+console.log("-----------------TASK STATUS-------");
 
 if (!tasks.length) {
-    console.log(`
-        
-       Task Status: No Tasks added`);
+  console.log(`
+        Task Status: No Tasks added`);
 } else {
-    console.log(`
-        Task Status: Lot of tasks to go through!
+  console.log(`
+         You have lot of tasks!
         `);
 }
 
 console.log(`
-    Total tasks: ${tasks.length}
-    `)
+    Total tasks: ${tasks.length}`);
 
 // COPY the array
 
 const backupTasks = [...tasks, "Learn Python"];
 console.log(tasks);
 console.log(backupTasks);
-
-
-
 
 /* const taskTitle = "Learn TypeScript";
 const taskDescription = "Practice TypeScript fundamentals";
