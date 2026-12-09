@@ -1,16 +1,116 @@
-
 const appName = "Task Tracker";
 const appVersion = "1.0.0";
 
-const taskTitle = "";
+console.log(`
+    ///////////////${appName} V.${appVersion} //////////////
+    `)
+
+// Create array with tasks
+const tasks: string[] = [
+"Learn TypeScript",
+"Practice CSS",
+"Learn Git",
+"Update Portfolio",
+"Read Documentation",
+];
+
+
+// Add new task
+
+const newTask = "Buy GTA 6";
+//const newTaskIndex = tasks.indexOf(newTask);
+
+console.log(" -------------ADDED TASK-------");
+if (!tasks.includes(newTask)) {
+  //if it don´t exist, push the task
+  tasks.push(newTask);
+  console.log(`
+    new Task added: ${newTask}
+    `)
+} else {
+  console.log(`
+    Alert: Task already exists!
+    `);
+}
+
+// Remove task
+
+const taskToRemove = "Read Documentation";
+const taskToRemoveIndex = tasks.indexOf(taskToRemove);
+
+console.log(" -----------REMOVED TASK--------");
+
+if (taskToRemoveIndex !== -1) {
+  tasks.splice(taskToRemoveIndex, 1);
+  console.log(`
+    Task removed: ${taskToRemove}
+    `);
+} else if (taskToRemoveIndex == -1) {
+  console.log(`
+    Task not found! 
+    `);
+}
+
+// Search task
+
+const searchTask = "Water the plants";
+console.log(" -------------------SEARCH-------");
+
+if (tasks.includes(searchTask)) {
+  console.log(`
+        Search: ${searchTask}
+        Result: Task found!
+        `);
+} else {
+  console.log(`
+         Search: ${searchTask}
+        Result: Task not found!
+        `);
+}
+
+// Loop out the tasks
+
+console.log("-----------------LOOP OUT TASKS---");
+
+for (let i = 0; i < tasks.length; i++) {
+  console.log(`
+        ${i + 1}. ${tasks[i]}
+        `);
+}
+
+
+if (!tasks.length) {
+    console.log(`
+        
+       Task Status: No Tasks added`);
+} else {
+    console.log(`
+        Task Status: Lot of tasks to go through!
+        `);
+}
+
+console.log(`
+    Total tasks: ${tasks.length}
+    `)
+
+// COPY the array
+
+const backupTasks = [...tasks, "Learn Python"];
+console.log(tasks);
+console.log(backupTasks);
+
+
+
+
+/* const taskTitle = "Learn TypeScript";
 const taskDescription = "Practice TypeScript fundamentals";
 const displaytitle = taskTitle || "Untitled task";
-const displayDescription = taskDescription || "No description provided";
+const displayDescription = taskDescription || "No description provided"; */
 
 /* const priority = 2, är såklart fel då vi säger att värdet är 2,men genom
 const priority: number = 2, så säger vi att det är konceptuellt 
 ett nr, vilket kan vara 1,2,3 även fast värdet är satt till 2 */
-const priority: number = 2;
+/* const priority: number = 2;
 let priorityLabel: string;
 
 const estimatedMinutes: number = 60;
@@ -80,7 +180,7 @@ console.log(`
 
     ///////////////////////////////////////////
 
-    Title: ${displaytitle}
+    Task: ${displaytitle}
     Description: ${displayDescription}
 
     Priority: ${priorityLabel}
@@ -94,10 +194,9 @@ console.log(`
     Time used: ${usedTimePercentage}%
     Exceeded time: ${exceedMinutes} minutes
 
-    `);
+    `); */
 
-
-    /* let taskTitle: string = "Learning TypeScript!!";
+/* let taskTitle: string = "Learning TypeScript!!";
 
 console.log(taskTitle);
  */
@@ -121,3 +220,19 @@ const calculate = (numberOne: number, numberTwo: number) => {
 console.log("your number is: " + calculate(10, 10));
 
  */
+
+/* const tasks = [
+    "test 1", 
+    "test 2",
+    "test 3"
+]
+
+for (const task of tasks) {
+    console.log(task);
+}
+
+for (let row = 1; row <= 3; row++) {
+    for(let col = 1; col <=3; col++) {
+        console.log(row,col);
+    }
+} */
