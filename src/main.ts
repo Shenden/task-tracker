@@ -7,11 +7,14 @@ const taskDescription = "Practice TypeScript fundamentals";
 const displaytitle = taskTitle || "Untitled task";
 const displayDescription = taskDescription || "No description provided";
 
-const priority : number = 2;
+/* const priority = 2, är såklart fel då säger värdet är 2,m men genom
+const priority: number = 2, så säger vi att det är konceptuellt 
+ett nr kan vara 1,2,3 även fast värdet är satt till 2 */
+const priority: number = 2;
 let priorityLabel: string;
 
-const estimatedMinutes : number = 60;
-let spentMinutes : number = 30;
+const estimatedMinutes: number = 60;
+let spentMinutes: number = 30;
 let isCompleted = false;
 
 let remainingMinutes = estimatedMinutes - spentMinutes;
