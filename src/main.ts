@@ -7,9 +7,9 @@ const taskDescription = "Practice TypeScript fundamentals";
 const displaytitle = taskTitle || "Untitled task";
 const displayDescription = taskDescription || "No description provided";
 
-/* const priority = 2, är såklart fel då säger värdet är 2,m men genom
+/* const priority = 2, är såklart fel då vi säger att värdet är 2,men genom
 const priority: number = 2, så säger vi att det är konceptuellt 
-ett nr kan vara 1,2,3 även fast värdet är satt till 2 */
+ett nr, vilket kan vara 1,2,3 även fast värdet är satt till 2 */
 const priority: number = 2;
 let priorityLabel: string;
 
