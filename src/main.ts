@@ -84,15 +84,15 @@ console.log("-----------------TASK STATUS-------");
 
 if (!tasks.length) {
   console.log(`
-        Task Status: No Tasks added`);
+        Task Status: No tasks added`);
 } else {
   console.log(`
          You have lot of tasks!
+         Total tasks: ${tasks.length}
         `);
 }
 
-console.log(`
-    Total tasks: ${tasks.length}`);
+
 
 // COPY the array
 
