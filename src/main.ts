@@ -36,16 +36,16 @@ if (!tasks.includes(newTask)) {
 // Remove task
 
 const taskToRemove = "Read Documentation";
-const taskToRemoveIndex = tasks.indexOf(taskToRemove);
+const taskToRemoveIndex = tasks.indexOf(taskToRemove); //find the index of the task
 
 console.log(" -----------REMOVED TASK--------");
 
-if (taskToRemoveIndex !== -1) {
-  tasks.splice(taskToRemoveIndex, 1);
+if (taskToRemoveIndex !== -1) { //if it exists...
+  tasks.splice(taskToRemoveIndex, 1); // remove the item on the current index
   console.log(`
     Task removed: ${taskToRemove}
     `);
-} else if (taskToRemoveIndex == -1) {
+} else if (taskToRemoveIndex == -1) { // if it does not exists...
   console.log(`
     Task not found! 
     `);
@@ -56,7 +56,7 @@ if (taskToRemoveIndex !== -1) {
 const searchTask = "Water the plants";
 console.log(" -------------------SEARCH-------");
 
-if (tasks.includes(searchTask)) {
+if (tasks.includes(searchTask)) { // look in tasks array for searchTask...
   console.log(`
         Search: ${searchTask}
         Result: Task found!
