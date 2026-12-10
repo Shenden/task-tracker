@@ -91,24 +91,20 @@ return tasks.toSorted();
 
 // Display a task list
 
-function displayTasks(taskList: string[] = tasks): void {
-    console.log(`
-================================
-          TASK TRACKER
-================================
-`);
+function displayTasks(taskArr: string[] = tasks): void {
 
-    if (taskList.length === 0) {
+
+    if (taskArr.length === 0) {
         console.log("No tasks available.");
     } else {
-        taskList.forEach((task, index) => {
+        taskArr.forEach((task, index) => {
             console.log(`${index + 1}. ${task}`);
         });
     }
 
     console.log(`
 --------------------------------
-Total tasks: ${getTaskCount(taskList)}
+Total tasks: ${getTaskCount(taskArr)}
 ================================
 `);
 }
@@ -160,6 +156,47 @@ console.log(`Total tasks: ${getTaskCount()}`);
 // Search for tasks
 console.log("\n--- Search results: CSS ---");
 displayTasks(searchTasks("css"));
+
+
+//hmmm
+
+// Search without matches
+console.log("\n--- Search results: Java ---");
+
+displayTasks(searchTasks("Java")); //sök igenom tasks array
+
+// Display sorted tasks
+console.log("\n--- Sorted tasks ---"); 
+
+displayTasks(getSortedTasks()); //sortera tasks array
+
+// Verify that the original order is unchanged
+console.log("\n--- Original task order ---");
+
+displayTasks();
+
+// Create a backup
+console.log("\n--- Backup ---");
+
+const backupTasks = getBackup();
+
+backupTasks.push("Backup task");
+
+console.log("Original tasks:", tasks);
+console.log("Backup tasks:", backupTasks);
+
+// Clear all tasks
+console.log("\n--- Clear tasks ---");
+
+clearTasks();
+
+displayTasks();
+
+// Add tasks to the empty list
+console.log("\n--- Add new tasks ---");
+
+addTask("Learn TypeScript");
+addTask("Learn Git");
 
 
 
