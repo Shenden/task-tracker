@@ -5,6 +5,168 @@ console.log(`
     ///////////////${appName} V.${appVersion} //////////////
     `);
 
+const tasks: string[] = [
+  "Learn TypeScript",
+  "Practice CSS",
+  "Learn Git",
+  "Update Portfolio",
+  "Read Documentation",
+];
+
+
+// Task EXIST
+
+function taskExists(title: string): boolean {
+    return tasks.includes(title);
+}
+
+//ADD TASK FUNCTION
+
+function addTask(title: string): void {
+
+ const trimmedTitle = title.trim();
+
+  if (trimmedTitle === "") {
+    console.log("Task title cannot be empty!!");
+    return;
+  }
+
+ /*  if (tasks.includes(trimmedTitle)) {
+    console.log(`Task: ${trimmedTitle} already exist`);
+    return;
+
+  } */
+
+  if (taskExists(trimmedTitle)) {
+    console.log(`Task: ${trimmedTitle} already exist`);
+    return;
+  }
+
+    tasks.push(trimmedTitle);
+    console.log(`Task added: ${trimmedTitle}`);
+}
+
+// Remove task 
+
+function removeTask(title: string): void {
+
+    const index = tasks.indexOf(title);
+
+    if (index === -1 ) { //om title/task inte existerar
+    console.log("Task not found");
+    return;
+    }
+    //annars radera elementet med position index i tasks arrayen
+    tasks.splice(index, 1);
+    console.log(`Task removed: ${title}`);
+}
+
+
+// Get totals tasks count
+
+/* parametern taskArr är arrayen med tasks och vi sätter type string[] och ger den defaultvärde tasks (namnet på vår tasks array)
+så när vi kallar på den getTaskCount() behöver vi inte skriva getTaskCount(tasks) */
+function getTaskCount( taskArr: string[] = tasks) {
+    return taskArr.length;
+
+}
+
+
+// Search/filter function
+function searchTasks(query: string): string[] { //returns en array of strings
+    const searchQuery = query.toLowerCase();
+
+    return tasks.filter((task) => { 
+       return task.toLowerCase().includes(searchQuery)
+});
+}
+
+// sort function
+
+function getSortedTasks(): string[] { //sortera tasks arrayen 
+return tasks.toSorted();
+}
+
+
+
+// Display a task list
+
+function displayTasks(taskList: string[] = tasks): void {
+    console.log(`
+================================
+          TASK TRACKER
+================================
+`);
+
+    if (taskList.length === 0) {
+        console.log("No tasks available.");
+    } else {
+        taskList.forEach((task, index) => {
+            console.log(`${index + 1}. ${task}`);
+        });
+    }
+
+    console.log(`
+--------------------------------
+Total tasks: ${getTaskCount(taskList)}
+================================
+`);
+}
+
+// Create a backup 
+function getBackup(): string[] {
+    return [...tasks];
+}
+
+//Remove all tasks
+
+function clearTasks(): void {
+tasks.splice(0,tasks.length);
+
+console.log('all tasks removed');
+}
+
+
+// Application
+
+// Add tasks
+console.log("\n--- Add tasks ---");
+
+addTask("Update Portfolio");
+addTask("  Pick up papers ");
+addTask("");
+
+console.log("\n--- Remove tasks ---");
+
+removeTask("Learn Git");
+removeTask("read documentation");
+
+
+// Check if tasks exist
+console.log("\n--- Check tasks ---");
+console.log(`Pracice CSS exists: ${taskExists("Practice CSS")}`);
+console.log(`Andre exists: ${taskExists("Andre")}`);
+
+// Display all tasks
+console.log("\n--- All tasks ---");
+
+displayTasks();
+
+// Display task count
+console.log("\n--- Task count ---");
+
+console.log(`Total tasks: ${getTaskCount()}`);
+
+// Search for tasks
+console.log("\n--- Search results: CSS ---");
+displayTasks(searchTasks("css"));
+
+
+
+
+/* 
+ ONSDAG ARRAYER 
+
 // Create array with tasks
 const tasks: string[] = [
   "Learn TypeScript",
@@ -40,7 +202,7 @@ const taskToRemoveIndex = tasks.indexOf(taskToRemove); //find the index of taskT
 
 console.log(" -----------REMOVED TASK--------");
 
-if (taskToRemoveIndex !== -1) {
+if (taskToRemoveIndex == -1) {
   //if it exists...
   tasks.splice(taskToRemoveIndex, 1); // remove the item on the current index
   console.log(`
@@ -100,7 +262,9 @@ if (!tasks.length) {
 
 const backupTasks = [...tasks, "Learn Python"];
 console.log(tasks);
-console.log(backupTasks);
+console.log(backupTasks); */
+
+////////MÅNDAG - TISDAG
 
 /* const taskTitle = "Learn TypeScript";
 const taskDescription = "Practice TypeScript fundamentals";
