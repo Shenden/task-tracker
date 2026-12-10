@@ -36,7 +36,7 @@ if (!tasks.includes(newTask)) {
 // Remove task
 
 const taskToRemove = "Read Documentation";
-const taskToRemoveIndex = tasks.indexOf(taskToRemove); //find the index of the task
+const taskToRemoveIndex = tasks.indexOf(taskToRemove); //find the index of taskToRemove in the tasks array
 
 console.log(" -----------REMOVED TASK--------");
 
