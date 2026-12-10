@@ -12,6 +12,7 @@ const tasks: string[] = [
   "Learn Git",
   "Update Portfolio",
   "Read Documentation",
+  
 ];
 
 // Add new task
@@ -80,6 +81,7 @@ for (let i = 0; i < tasks.length; i++) {
         `);
 }
 
+const numberOfTasks = tasks.length;
 console.log("-----------------TASK STATUS-------");
 
 if (!tasks.length) {
@@ -88,7 +90,7 @@ if (!tasks.length) {
 } else {
   console.log(`
          You have lot of tasks!
-         Total tasks: ${tasks.length}
+         Total tasks: ${numberOfTasks}
         `);
 }
 
