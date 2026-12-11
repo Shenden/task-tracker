@@ -193,34 +193,43 @@ console.log("\n--- Add new tasks ---");
 addTask("Learn TypeScript");
 addTask("Learn Git");
 
-
 type User = {
-    id: number,
-    name: string,
-    isAdmin: boolean
-}
+  id: number;
+  name: string;
+  isAdmin: boolean;
+};
 
 const usersArray = [
-    {
-        id: 1,
-        name: 'Andre',
-        isAdmin: true
-    },
-     {
-        id: 2,
-        name: "Robban",
-        isAdmin: false
-     }
-]
+  {
+    id: 1,
+    name: "Andre",
+    isAdmin: true,
+  },
+  {
+    id: 2,
+    name: "Robban",
+    isAdmin: true,
+  },
+];
 
 function getuserAdmins(userarr: User[]): string[] {
-return userarr.filter((user) => user.isAdmin)
-        .map((user) => user.name);
+  const admins = userarr
+    .filter((user) => user.isAdmin)
+    .map((user) => user.name);
+
+  return admins;
 }
 
-console.log(` 
-    user with admin rights: ${getuserAdmins(usersArray)}
-    `)
+//call funciton and store it in admin
+const admins = getuserAdmins(usersArray);
+
+//check and print result
+if (admins.length === 0) {
+  console.log("No users with admin rights");
+} else {
+  console.log(`Users with admin rights: ${admins.join(", ")}`);
+}
+
 /* 
  ONSDAG ARRAYER 
 
