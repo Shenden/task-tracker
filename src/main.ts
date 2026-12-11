@@ -193,6 +193,49 @@ console.log("\n--- Add new tasks ---");
 addTask("Learn TypeScript");
 addTask("Learn Git");
 
+
+
+
+
+// Test function filter 2 objects 
+type User = {
+    id: number,
+    isAdmin: boolean,
+    name: string
+}
+
+const usersArray = [
+    {
+        id: 1,
+        isAdmin: true,
+        name: "Magic Man!"
+    },
+       {
+        id: 2,
+        isAdmin: false,
+        name: "Andre"
+    }
+]
+
+const usersArray2 = [
+    {
+        id: 1,
+        isAdmin: true,
+        name: "Magic 2!"
+    },
+       {
+        id: 2,
+        isAdmin: true,
+        name: "Andre 2"
+    }
+]
+
+function getAdmins(arr: User[]):string[] {
+return arr.filter((admin) => admin.isAdmin).map((admin) => admin.name);
+} 
+
+console.log(getAdmins(usersArray));
+
 /* 
  ONSDAG ARRAYER 
 
