@@ -63,7 +63,7 @@ function removeTask(title: string): void {
 
 /* parametern taskArr är arrayen med tasks och vi sätter type string[] och ger den defaultvärde tasks (namnet på vår tasks array)
 så när vi kallar på den getTaskCount() behöver vi inte skriva getTaskCount(tasks) */
-function getTaskCount(taskArr: string[] = tasks) {
+function getTaskCount(taskArr: string[] = tasks): number {
   return taskArr.length;
 }
 
