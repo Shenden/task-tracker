@@ -13,25 +13,23 @@ const tasks: string[] = [
   "Read Documentation",
 ];
 
-
 // Task EXIST
 
 function taskExists(title: string): boolean {
-    return tasks.includes(title);
+  return tasks.includes(title);
 }
 
 //ADD TASK FUNCTION
 
 function addTask(title: string): void {
-
- const trimmedTitle = title.trim();
+  const trimmedTitle = title.trim();
 
   if (trimmedTitle === "") {
     console.log("Task title cannot be empty!!");
     return;
   }
 
- /*  if (tasks.includes(trimmedTitle)) {
+  /*  if (tasks.includes(trimmedTitle)) {
     console.log(`Task: ${trimmedTitle} already exist`);
     return;
 
@@ -42,86 +40,85 @@ function addTask(title: string): void {
     return;
   }
 
-    tasks.push(trimmedTitle);
-    console.log(`Task added: ${trimmedTitle}`);
+  tasks.push(trimmedTitle);
+  console.log(`Task added: ${trimmedTitle}`);
 }
 
-// Remove task 
+// Remove task
 
 function removeTask(title: string): void {
+  const index = tasks.indexOf(title);
 
-    const index = tasks.indexOf(title);
-
-    if (index === -1 ) { //om title/task inte existerar
+  if (index === -1) {
+    //om title/task inte existerar
     console.log("Task not found");
     return;
-    }
-    //annars radera elementet med position index i tasks arrayen
-    tasks.splice(index, 1);
-    console.log(`Task removed: ${title}`);
+  }
+  //annars radera elementet med position index i tasks arrayen
+  tasks.splice(index, 1);
+  console.log(`Task removed: ${title}`);
 }
-
 
 // Get totals tasks count
 
 /* parametern taskArr är arrayen med tasks och vi sätter type string[] och ger den defaultvärde tasks (namnet på vår tasks array)
 så när vi kallar på den getTaskCount() behöver vi inte skriva getTaskCount(tasks) */
-function getTaskCount( taskArr: string[] = tasks) {
-    return taskArr.length;
-
+function getTaskCount(taskArr: string[] = tasks) {
+  return taskArr.length;
 }
 
-
 // Search/filter function
-function searchTasks(query: string): string[] { //returns en array of strings
-    const searchQuery = query.toLowerCase();
+/*
+- Utan {}: JavaScript returnerar automatiskt.
+- Med {}: Du måste skriva return själv.
+*/
 
-    return tasks.filter((task) => { 
-       return task.toLowerCase().includes(searchQuery)
-});
+function searchTasks(query: string): string[] {
+  //returns en array of strings
+  const searchQuery = query.toLowerCase();
+
+  return tasks.filter((task) => task.toLowerCase().includes(searchQuery));
 }
 
 // sort function
 
-function getSortedTasks(): string[] { //sortera tasks arrayen 
-return tasks.toSorted();
+function getSortedTasks(): string[] {
+  //sortera tasks arrayen
+  return tasks.toSorted();
 }
-
-
 
 // Display a task list
 
 function displayTasks(taskArr: string[] = tasks): void {
+  //returnar inget, därav void
 
+  if (taskArr.length === 0) {
+    console.log("No tasks available.");
+  } else {
+    taskArr.forEach((task, index) => {
+      console.log(`${index + 1}. ${task}`);
+    });
+  }
 
-    if (taskArr.length === 0) {
-        console.log("No tasks available.");
-    } else {
-        taskArr.forEach((task, index) => {
-            console.log(`${index + 1}. ${task}`);
-        });
-    }
-
-    console.log(`
+  console.log(`
 --------------------------------
 Total tasks: ${getTaskCount(taskArr)}
 ================================
 `);
 }
 
-// Create a backup 
+// Create a backup
 function getBackup(): string[] {
-    return [...tasks];
+  return [...tasks];
 }
 
 //Remove all tasks
 
 function clearTasks(): void {
-tasks.splice(0,tasks.length);
+  tasks.splice(0, tasks.length);
 
-console.log('all tasks removed');
+  console.log("all tasks removed");
 }
-
 
 // Application
 
@@ -136,7 +133,6 @@ console.log("\n--- Remove tasks ---");
 
 removeTask("Learn Git");
 removeTask("read documentation");
-
 
 // Check if tasks exist
 console.log("\n--- Check tasks ---");
@@ -157,7 +153,6 @@ console.log(`Total tasks: ${getTaskCount()}`);
 console.log("\n--- Search results: CSS ---");
 displayTasks(searchTasks("css"));
 
-
 //hmmm
 
 // Search without matches
@@ -166,7 +161,7 @@ console.log("\n--- Search results: Java ---");
 displayTasks(searchTasks("Java")); //sök igenom tasks array
 
 // Display sorted tasks
-console.log("\n--- Sorted tasks ---"); 
+console.log("\n--- Sorted tasks ---");
 
 displayTasks(getSortedTasks()); //sortera tasks array
 
@@ -197,9 +192,6 @@ console.log("\n--- Add new tasks ---");
 
 addTask("Learn TypeScript");
 addTask("Learn Git");
-
-
-
 
 /* 
  ONSDAG ARRAYER 
