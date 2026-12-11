@@ -193,6 +193,8 @@ console.log("\n--- Add new tasks ---");
 addTask("Learn TypeScript");
 addTask("Learn Git");
 
+
+// Trying Objects using type
 type User = {
   id: number;
   name: string;
@@ -229,6 +231,15 @@ if (admins.length === 0) {
 } else {
   console.log(`Users with admin rights: ${admins.join(", ")}`);
 }
+
+
+//testing to return an number array
+
+function myNumbers(number: number): number[] {
+    return [number, number + 1, number + 2];
+}
+
+console.log(myNumbers(10));
 
 /* 
  ONSDAG ARRAYER 
