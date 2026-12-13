@@ -1,4 +1,296 @@
-const appName = "Task Tracker";
+// ========================================
+// Types
+// ========================================
+
+type Task = {
+  id: string;
+  title: string;
+  description?: string;
+  priority: number;
+  isCompleted: boolean;
+  estimatedMinutes: number;
+  spentMinutes: number;
+  createdAT: string;
+};
+
+/* Reminders for me
+what goes OUT/returns of the function:
+
+function myTaskId(id: string): Task {} - when we want to return a single object
+function filterMyTasks( query: string): Task[] - when we want to return an array of multiple objects
+
+function displayTasks(taskList: Task[]): void { - here Task[] what goes INTO the functiom
+
+*/
+// ========================================
+// Data
+// ========================================
+
+const tasks: Task[] = []; //skapar vår array där vi kommer lägga till våra tasks, men nu satt till tom och använder sig av Task type
+
+// ========================================
+// Functions
+// ========================================
+
+
+// Validaton
+
+function validateTask(
+  title: string,
+  priority: number,
+  estimatedMinutes: number,
+): boolean {
+
+  if (title.trim() === "") {
+    console.log("task title cannot be empty");
+    return false;
+  }
+
+  if (![1, 2, 3].includes(priority)) {
+    console.log("prority must be of value 1, 2 or 3");
+    return false;
+  }
+
+  return true;
+}
+
+function addTask(
+  title: string,
+  description: string,
+  priority: number,
+  estimatedMinutes: number,
+): Task {
+  //returna det färdiga objektet
+
+  const task: Task = {
+    //skapar en task i en variabel som är ett objekt som vi fyller med information som ska in i den.
+    id: crypto.randomUUID(),
+    title,
+    priority,
+    description: description?.trim() || undefined,
+    estimatedMinutes,
+    spentMinutes: 0,
+    isCompleted: false,
+    createdAT: new Date().toISOString(),
+  };
+
+   tasks.push(task);
+  console.log(`task added: ${task.title}`);
+
+  return task;
+}
+
+//hämta alla uppgifter
+
+function getTask(): Task[] {
+  return tasks;
+}
+
+
+// Visa alla tasks
+
+function displayTasks(taskList: Task[]): void {
+    console.log(`\n-----TASK LIST ----------
+            `);
+
+    if(tasks.length === 0) {
+        console.log("Task list is empty");
+    } else {
+        taskList.forEach((task, index) => {
+            console.log(`${index+1}. ${task.title}`);
+        })
+    }
+}
+
+//hämta specifik task
+
+function getTaskById(id: string): Task | undefined {
+  return tasks.find((task) => task.id === id);
+}
+
+// sök task
+
+function searchTasks(query: string): Task[] {
+
+    const searchQuery = query.toLowerCase();
+
+    console.log(`
+        You searched for: "${query}"`);
+
+    return tasks.filter((task) => task.title.toLowerCase().includes(searchQuery));
+}
+
+// hämta pending tasks
+
+function getPendingTasks(): Task[] {
+    return tasks.filter((task) => !task.isCompleted);
+}
+
+//hämta completed tasks 
+
+function getCompletedTasks(): Task[] {
+return tasks.filter((task) => task.isCompleted);
+}
+
+
+// uppdatera task
+
+function updateTask(id: string, title: string, priority: number, estimatedMinutes: number, description?: string): void {
+
+    const task = getTaskById(id); 
+
+    if(!task) {
+        console.log("Task not found");
+        return;
+    }
+
+    task.title = title.trim();
+    task.description = description?.trim() || undefined;
+    task.priority = priority;
+    task.estimatedMinutes = estimatedMinutes;
+
+    console.log(`\n Task updated: ${task.title}`);
+}
+
+// Slutförd task
+
+function completedTask(id: string): void {
+
+  const task = getTaskById(id);
+
+  if (!task) {
+    console.log(`task not found`);
+    return;
+  }
+
+  task.isCompleted = true;
+
+  console.log(`task completed: ${task.title}`);
+}
+
+
+// Remove task
+
+function removeTask(id: string): void {
+
+  const index = tasks.findIndex((task) => task.id === id);
+
+  if (index === -1) {
+    console.log("task not found");
+    return;
+  }
+
+  tasks.splice(index, 1);
+  console.log(`Task removed`);
+}
+
+// rensa task array 
+
+function clearAllTasks(tasks: Task[]): void {
+tasks.length = 0;
+}
+
+// ========================================
+// Application
+// ========================================
+
+// create tasks
+
+console.log("\n------------tasks added----------");
+
+const firstTask = addTask("learn typescript - first task","", 2, 40);
+const secondTask = addTask("Learn about Git - second task","", 1, 20);
+const thirdTask = addTask("Trying to understand - third task","", 1, 20);
+const fourthTask = addTask("Read documentst - fourth task","", 2, 60);
+const fifthTask = addTask("take a break - fifth task","", 1, 30);
+const sixthTask = addTask("wash clothes - sixth task","", 1, 60);
+
+//Read
+/* console.log("\n----------all tasks----------");
+console.log(getTask()); */
+
+// Display alla task
+
+displayTasks(getTask());
+
+// hitta task via id
+
+console.log("---------find task---------");
+console.log(getTaskById(firstTask.id));
+
+// updated task
+
+console.log("\n----------updated task----------------");
+updateTask(thirdTask.id, "updated third", 1, 25);
+
+// update a task as completed 
+
+console.log("----------complete task----------");
+
+console.log(completedTask(secondTask.id));
+console.log(completedTask(sixthTask.id));
+
+// sökt task
+
+console.log("\n ---------search tasks----------------");
+console.log(searchTasks("typescript"));
+
+// filtrera ut tasks med isCompleted = false
+
+console.log("\n---------pending tasks------------")
+
+console.log(getPendingTasks());
+
+
+// filtrera ut färdiga/completed tasks
+
+console.log("\n------completed tasks--------------");
+
+console.log(getCompletedTasks());
+
+// Delete
+
+console.log("---------remove task-----------");
+
+console.log(removeTask(secondTask.id));
+
+// rensa Tasks array
+
+/* clearAllTasks(tasks);
+console.log("Task list have been cleared"); */
+
+// Final result
+
+console.log("\n-----------printing out all tasks--------")
+console.log(getTask());
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* console.log(tasks);
+//console.log(firstTask);
+//console.log(secondTask);
+
+//console.log(getTaskById(secondTask.id));
+//console.log("invalid id");
+
+removeTask(firstTask.id);
+console.log(tasks); */
+
+/* const appName = "Task Tracker";
 const appVersion = "1.0.0";
 
 console.log(`
@@ -33,7 +325,7 @@ function addTask(title: string): void {
     console.log(`Task: ${trimmedTitle} already exist`);
     return;
 
-  } */
+  } 
 
   if (taskExists(trimmedTitle)) {
     console.log(`Task: ${trimmedTitle} already exist`);
@@ -62,7 +354,7 @@ function removeTask(title: string): void {
 // Get totals tasks count
 
 /* parametern taskArr är arrayen med tasks och vi sätter type string[] och ger den defaultvärde tasks (namnet på vår tasks array)
-så när vi kallar på den getTaskCount() behöver vi inte skriva getTaskCount(tasks) */
+så när vi kallar på den getTaskCount() behöver vi inte skriva getTaskCount(tasks) 
 function getTaskCount(taskArr: string[] = tasks): number {
   return taskArr.length;
 }
@@ -71,7 +363,7 @@ function getTaskCount(taskArr: string[] = tasks): number {
 /*
 - Utan {}: JavaScript returnerar automatiskt.
 - Med {}: Du måste skriva return själv.
-*/
+
 
 function searchTasks(query: string): string[] {
   //returns en array of strings
@@ -191,11 +483,10 @@ displayTasks();
 console.log("\n--- Add new tasks ---");
 
 addTask("Learn TypeScript");
-addTask("Learn Git");
-
+addTask("Learn Git"); */
 
 // Trying Objects using type
-type User = {
+/* type User = {
   id: number;
   name: string;
   isAdmin: boolean;
@@ -239,7 +530,7 @@ function myNumbers(number: number): number[] {
     return [number, number + 1, number + 2];
 }
 
-console.log(myNumbers(10));
+console.log(myNumbers(10)); */
 
 /* 
  ONSDAG ARRAYER 
