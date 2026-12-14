@@ -244,9 +244,6 @@ if(firstTask) {
 console.log(getTaskById(firstTask.id));
 }
 
-
-
-
 // updated task
 
 console.log("\n----------updated task----------------");
@@ -259,6 +256,17 @@ updateTask(thirdTask.id, "updated third", "Low", 25);
 if (secondTask) {
 console.log(updateTaskStatus(secondTask.id,"completed"));
 }
+if (firstTask) {
+console.log(updateTaskStatus(firstTask.id,"in-progress"));
+}
+
+// filtera tasks från status
+
+console.log("\n------------tasks by status----------");
+const todoTask = getTaskByStatus("todo");
+const inProgressTask = getTaskByStatus("in-progress");
+const completedTask = getTaskByStatus("completed");
+console.log(completedTask);
 
 
 // completed tasks
