@@ -296,6 +296,42 @@ function createTaskCard(task : Task): HTMLLIElement {
 
    meta.append(priority, status);
    taskCard.append(meta);
+
+   /// update status
+
+   const statusSelect = document.createElement("select");
+   statusSelect.setAttribute("aria-label", `change status for ${task.title}`);
+
+   const statuses: TaskStatus[] = [
+    "todo",
+    "in-progress",
+    "completed"
+   ];
+
+   statuses.forEach((status) => {
+    const option = document.createElement("option");
+    option.value = status;
+    option.textContent = getStatusLabel(status);
+    statusSelect.append(option);
+
+   });
+
+   statusSelect.value = task.status;
+
+   statusSelect.addEventListener("change", () => {
+    const newStatus = statusSelect.value; 
+    //sparar det valda värdet i select.
+
+    // kolla om valda värdet är något av nedanstående/uppdatera genom skicka id med det det nya lagrade selectvärdet i newStatus
+     if (
+        newStatus === "todo" ||
+        newStatus === "in-progress" ||
+        newStatus === "completed" ) {
+        updateTaskStatus(task.id, newStatus);
+        renderApp();
+     }
+
+   });
     
 // Actions
 
@@ -316,7 +352,8 @@ renderApp();
 });
 
 //Append elements
-actions.append(deleteButton);
+
+actions.append(statusSelect,deleteButton);
 taskCard.append(actions);
 
 
@@ -387,6 +424,21 @@ const pendingTasksElement = document.querySelector("#in-progress-tasks");
 
 }
 
+//sök funktionen
+
+function initializeEvents(): void {
+
+    const searchInput = document.querySelector<HTMLInputElement>("#task-search");
+
+    if (searchInput) {
+        searchInput.disabled = false;
+
+        searchInput.addEventListener("input", () => {
+            renderTasks(searchTasks(searchInput.value));
+        });
+    }
+}
+
 /// Render funktion
 
 function renderApp(): void{
@@ -422,4 +474,5 @@ if(fourthTask) {
 renderApp(); //lägg till detta efter skapat funktion
 */
 
+initializeEvents();
 renderApp();
